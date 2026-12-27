@@ -1,0 +1,31 @@
+<p class="back"><a routerLink="/events">Retour à la liste</a></p>
+
+@if (event(); as event) {
+  <article>
+    <img [src]="event.imageUrl" [alt]="event.title" />
+
+    <div>
+      <p class="category">{{ event.category }}</p>
+      <h2>{{ event.title }}</h2>
+      <p>{{ event.description }}</p>
+
+      <dl>
+        <dt>Date</dt>
+        <dd>{{ event.date | date: 'd MMMM y' }}</dd>
+        <dt>Lieu</dt>
+        <dd>{{ event.place }}</dd>
+        <dt>Prix</dt>
+        <dd>
+          @if (event.price === 0) {
+            Gratuit
+          } @else {
+            {{ event.price | currency: 'TND' : 'DT' : '1.0-0' }}
+          }
+        </dd>
+      </dl>
+    </div>
+  </article>
+} @else {
+  <h2>Événement introuvable</h2>
+  <p>Aucun événement ne correspond à l'identifiant « {{ id() }} ».</p>
+}

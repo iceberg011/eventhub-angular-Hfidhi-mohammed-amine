@@ -1,0 +1,34 @@
+<article [class.favorite]="favorite()">
+  <div class="photo">
+    <img [src]="event().imageUrl" [alt]="event().title" />
+
+    <button
+      type="button"
+      [attr.aria-label]="
+        (favorite() ? 'Retirer des favoris : ' : 'Ajouter aux favoris : ') + event().title
+      "
+      [title]="favorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+      (click)="onToggle()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20.5 4.3 12.8a5 5 0 0 1 7.1-7.1l.6.6.6-.6a5 5 0 0 1 7.1 7.1Z" />
+      </svg>
+    </button>
+  </div>
+
+  <p class="meta">
+    <span>{{ event().category }}</span>
+    <span>{{ event().date | date: 'd MMMM y' }}</span>
+  </p>
+  <h3>{{ event().title }}</h3>
+
+  <div class="bottom">
+    @if (event().price === 0) {
+      <span class="price">Gratuit</span>
+    } @else {
+      <span class="price">{{ event().price | currency: 'TND' : 'DT' : '1.0-0' }}</span>
+    }
+
+    <a [routerLink]="['/events', event().id]">Voir les détails</a>
+  </div>
+</article>

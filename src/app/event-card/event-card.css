@@ -1,0 +1,79 @@
+article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.photo {
+  position: relative;
+}
+
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: var(--text);
+}
+
+button:hover {
+  color: var(--accent);
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.favorite button {
+  color: var(--accent);
+}
+
+.favorite svg {
+  fill: currentColor;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin: 1rem 0 0.25rem;
+  color: var(--muted);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.price {
+  font-weight: 600;
+}
